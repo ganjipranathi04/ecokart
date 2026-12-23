@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EcoKart 🌱</title>
+  <style>
+    body { font-family: Arial; background: #e8f5e9; margin: 0; text-align: center; }
+    header { background: #2e7d32; color: white; padding: 20px; }
+    .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; }
+    .card { background: white; width: 220px; padding: 15px; border-radius: 12px; }
+    .card h3 { margin: 10px 0 5px; }
+    .price { font-size: 20px; font-weight: bold; }
+    .co2 { color: green; font-size: 14px; }
+    button { background: #2e7d32; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+    .emoji { font-size: 60px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 EcoKart</h1>
+  <p>Eco products konandi, Earth ni save cheyyandi</p>
+  <h3>🛒 Cart: <span id="cartCount">0</span> items | Total: ₹<span id="cartTotal">0</span></h3>
+</header>
+<div style="background:white; margin:20px; padding:15px; border-radius:12px;">
+  <h3>🛒 Nee Cart</h3>
+  <div id="cartItems">Cart empty undi</div>
+  <h4>Total CO2 Save: <span id="totalCo2">0</span>% 🌍</h4>
+  <br>
+<button onclick="placeOrder()">✅ Place Order</button>
+<p id="orderMsg" style="color:green; font-weight:bold;"></p>
+</div>
+
+<input id="searchInput" placeholder="🔍 Product search cheyyi..." 
+  onkeyup="searchProduct()" 
+  style="padding:12px; width:60%; border-radius:8px; border:1px solid #ccc; font-size:16px;">
+<div class="products" id="productList"></div>
+
+<script>
+let products = [
+  { name: "Bamboo Bottle", price: 299, co2: 80, emoji: "🍶" },
+  { name: "Cloth Bag", price: 149, co2: 90, emoji: "🛍️" },
+  { name: "Steel Straw Set", price: 99, co2: 70, emoji: "🥤" },
+  { name: "Plant Seeds Kit", price: 199, co2: 100, emoji: "🌱" },
+  { name: "Bamboo Toothbrush", price: 79, co2: 85, emoji: "🪥" },
+  { name: "Organic Soap", price: 129, co2: 60, emoji: "🧼" }
+];
+
+let cartCount = 0;
+let cartTotal = 0;
+
+let list = document.getElementById("productList");
+
+products.forEach(p => {
+  list.innerHTML += `
+    <div class="card">
+      <div class="emoji">${p.emoji}</div>
+      <h3>${p.name}</h3>
+      <p class="price">₹${p.price}</p>
+      <p class="co2">🌍 ${p.co2}% CO2 Save</p>
+      <button onclick="addToCart('${p.name}')">Add to Cart</button>
+    </div>`;
+});
+
+let cart = [];
+
+function addToCart(name, price, co2) {
+  cart.push({name, price, co2});
+  cartCount++;
+  cartTotal += price;
+  document.getElementById("cartCount").innerText = cartCount;
+  document.getElementById("cartTotal").innerText = cartTotal;
+  showCart();
+}
+
+function showCart() {
+  let box = document.getElementById("cartItems");
+  let totalCo2 = 0;
+  box.innerHTML = "";
+  cart.forEach(item => {
+    totalCo2 += item.co2;
+    box.innerHTML += `<p>${item.name} - ₹${item.price}</p>`;
+  });
+  document.getElementById("totalCo2").innerText = totalCo2;
+}
+
+function searchProduct() {
+  let text = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+  cards.forEach((card, index) => {
+    if(products[index].name.toLowerCase().includes(text)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+function placeOrder() {
+  if(cart.length == 0) {
+    alert("Cart empty undi! First product add cheyyi");
+    return;
+  }
+  let points = cart.length * 10;
+  document.getElementById("orderMsg").innerText =
+    "🎉 Order success! Neeku " + points + " Green Points vachayi 🌱";
+  cart = [];
+  cartCount = 0;
+  cartTotal = 0;
+  document.getElementById("cartCount").innerText = 0;
+  document.getElementById("cartTotal").innerText = 0;
+  document.getElementById("cartItems").innerHTML = "Cart empty undi";
+  document.getElementById("totalCo2").innerText = 0;
+}
+</script>
+</script>
+
+</body>
+</html>
